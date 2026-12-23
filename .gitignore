@@ -3,6 +3,7 @@ dist/
 build/
 .env
 .env*.local
+!.env.example
 .vercel/
 .netlify/
 backend/uploads/*
