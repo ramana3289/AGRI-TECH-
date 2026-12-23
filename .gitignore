@@ -4,6 +4,7 @@ build/
 .env
 .env*.local
 .vercel/
+.netlify/
 backend/uploads/*
 !backend/uploads/.gitkeep
 *.log

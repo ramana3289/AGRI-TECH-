@@ -3,8 +3,14 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 
-// On Vercel serverless functions only /tmp is writable; locally use backend/uploads
-const uploadDir = process.env.VERCEL
+// On serverless platforms (Netlify/Vercel/AWS Lambda) only /tmp is writable; locally use backend/uploads
+const isServerless = Boolean(
+  process.env.VERCEL ||
+    process.env.NETLIFY ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.LAMBDA_TASK_ROOT
+);
+const uploadDir = isServerless
   ? path.join(os.tmpdir(), 'agritech-uploads')
   : path.join(__dirname, '..', 'uploads');
 
